@@ -1,0 +1,34 @@
+import pygame
+
+scene: str = "menu"
+floor: int = 0
+mistakes: int = 0
+running: bool = True
+paused_scene = None
+pause_background = None
+pause_start: int = 0
+scene_start: int = 0
+call_start: int = pygame.time.get_ticks()
+call_step: int = 0
+second_call_step: int = 0
+phone_visible: bool = False
+window_clicked: bool = False
+mouth_open: bool = False
+mouth_timer: int = 0
+jumpscare_start: int = 0
+idle_index: int = 0
+idle_last_update: int = pygame.time.get_ticks()
+man_clicks: int = 0
+kid_idle_index: int = 0
+kid_last_update: int = pygame.time.get_ticks()
+kid_crying_index: int = 0
+kid_crying_last_update: int = pygame.time.get_ticks()
+kid_clicks: int = 0
+ball_confirm_open: bool = False
+att_after_phrase: bool = False
+att_playing: bool = False
+keeper_clicks: int = 0
+mirror_time: int = 0
+lantern_first: str = "mirror"
+wake_step: int = 0
+sealed_step: int = 0
