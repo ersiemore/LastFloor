@@ -4,6 +4,8 @@
   Пиксельный психологический хоррор о ночном звонке и лифте, который везёт не туда.
 </p>
 <p align="center">
+  <a href="https://github.com/ersiemore/LastFloor/releases/latest/download/LastFloor.exe"><strong>Скачать игру для Windows x64 ↓</strong></a>
+  &nbsp; · &nbsp;
   <a href="#об-игре">Об игре</a>
   &nbsp; · &nbsp;
   <a href="#управление">Управление</a>
@@ -44,6 +46,10 @@
 
 ## Запуск
 
+На Windows скачай [LastFloor.exe](https://github.com/ersiemore/LastFloor/releases/latest/download/LastFloor.exe) и открой его. Python ставить не нужно, всё уже внутри. У файла нет цифровой подписи, поэтому Windows может показать предупреждение.
+
+### Из исходников
+
 Нужны **Python 3.10** или новее и **pygame-ce 2.5.9**. Проверено на Linux с Python 3.14.
 
 ```bash
@@ -73,9 +79,26 @@ python3 -m venv .venv
 
 </details>
 
+<details>
+<summary><strong>Сборка EXE · Windows x64</strong></summary>
+
+Создай виртуальное окружение, как в инструкции для Windows, и выполни в PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe -m PyInstaller --clean LastFloor.spec
+```
+
+Готовый файл появится в `dist\LastFloor.exe`. То же самое делает [GitHub Actions](.github/workflows/windows.yml).
+
+</details>
+
 ## Как это устроено
 
-- [main.py](main.py) — сцены, сюжет и главный цикл игры.
+- [main.py](main.py) — запуск и главный цикл: какая сцена сейчас на экране и куда передать нажатие.
+- [game.py](game.py) — переменные игры: сцена, этаж, ошибки, таймеры.
+- [scenes/](scenes) — сюжет. У каждого этажа свой файл, отдельно лежат меню, спальня, кабина лифта, ранняя смерть и концовки.
+- [core/](core) — окно, картинки, кнопки, звуки, персонажи, телефон и общие действия вроде затемнения и дверей лифта.
 - [imagebutton.py](imagebutton.py) — кнопки и панель лифта.
 - [subtitle_fx.py](subtitle_fx.py) показывает субтитры, а их текст и время лежат в [subtitles.json](subtitles.json).
 - [interaction_fx.py](interaction_fx.py) — подсветка персонажей и подсказки.
